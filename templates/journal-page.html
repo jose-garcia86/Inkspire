@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<section class="band band-first">
+  <div class="band-header">
+    <a class="band-header-link" href="{{ get_url(path='@/journal/_index.md') }}">&larr; All Dispatches</a>
+    <span>{{ page.date | date(format="%Y.%m.%d") }}</span>
+  </div>
+  <div class="inner-header">
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}
+    <p class="inner-lead">{{ page.description }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="band">
+  <div class="prose-wrap">
+    <article class="prose">
+      {{ page.content | safe }}
+    </article>
+  </div>
+</section>
+{% endblock content %}

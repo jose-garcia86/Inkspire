@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<section class="band band-first">
+  <div class="band-header">
+    <a class="band-header-link" href="{{ get_url(path='@/apps/_index.md') }}">&larr; All Applications</a>
+    <span>{{ page.extra.status | default(value="Active") }}</span>
+  </div>
+  <div class="inner-header">
+    {% if page.slug == "normaly" %}
+    <div style="margin-bottom:20px;">
+      <img class="normaly-logo logo-for-light" style="height:44px;" src="{{ get_url(path='images/normaly-logo-light.png') }}" alt="Normaly">
+      <img class="normaly-logo logo-for-dark" style="height:44px;" src="{{ get_url(path='images/normaly-logo-dark.png') }}" alt="Normaly">
+    </div>
+    {% else %}
+    <h1>{{ page.title }}</h1>
+    {% endif %}
+
+    {% if page.description %}
+    <p class="inner-lead">{{ page.description }}</p>
+    {% endif %}
+
+    {% if page.extra.url %}
+    <div class="action-row" style="margin-top:28px;">
+      <a class="btn btn-primary" href="{{ page.extra.url }}" target="_blank" rel="noopener">
+        <span>Visit {{ page.extra.domain | default(value=page.title) }}</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/>
+        </svg>
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="band">
+  <div class="prose-wrap">
+    <article class="prose">
+      {{ page.content | safe }}
+    </article>
+  </div>
+</section>
+{% endblock content %}

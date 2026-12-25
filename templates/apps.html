@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
+
+{% block content %}
+<section class="band band-first">
+  <div class="inner-header">
+    <div class="hero-kicker">01 // Inkspire Applications</div>
+    <h1>{{ section.title }}</h1>
+    {% if section.description %}
+    <p class="inner-lead">{{ section.description }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% for app in section.pages %}
+<section class="band">
+  <div class="band-header">
+    <span>APP 0{{ loop.index }} // {{ app.extra.platform | default(value="Native") }}</span>
+    <span>{{ app.extra.status | default(value="Active") }}</span>
+  </div>
+  <div class="band-pad">
+    <div style="display:flex; flex-direction:column; gap:22px; max-width:64ch;">
+      {% if app.slug == "normaly" %}
+      <a href="{{ app.permalink }}" aria-label="{{ app.title }}" style="width:fit-content;">
+        <img class="normaly-logo logo-for-light" src="{{ get_url(path='images/normaly-logo-light.png') }}" alt="Normaly">
+        <img class="normaly-logo logo-for-dark" src="{{ get_url(path='images/normaly-logo-dark.png') }}" alt="Normaly">
+      </a>
+      {% else %}
+      <h2 style="margin:0; font-family:var(--font-display); font-size:1.75rem;">
+        <a href="{{ app.permalink }}">{{ app.title }}</a>
+      </h2>
+      {% endif %}
+
+      <p class="normaly-summary">{{ app.description }}</p>
+
+      {% if app.extra.stack %}
+      <div class="spec-line">
+        {% for tech in app.extra.stack %}
+        <span>{{ tech }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="action-row">
+        {% if app.extra.url %}
+        <a class="btn btn-primary" href="{{ app.extra.url }}" target="_blank" rel="noopener">
+          <span>Visit {{ app.extra.domain | default(value="website") }}</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/>
+          </svg>
+        </a>
+        {% endif %}
+        <a class="quiet-link" href="{{ app.permalink }}">Read details &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="band">
+  <div class="band-pad" style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
+    <div>
+      <div class="hero-kicker" style="margin-bottom:8px;">NEXT // IN THE WORKBENCH</div>
+      <p style="margin:0; color:var(--text-secondary);">Inkspire is built as a studio for multiple native data tools. Normaly is just the first.</p>
+    </div>
+    <a class="quiet-link" href="{{ get_url(path='@/contact.md') }}">Follow updates &rarr;</a>
+  </div>
+</section>
+{% endblock content %}

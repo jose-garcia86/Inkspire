@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="{{ lang | default(value='en') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }} — {{ config.extra.tagline }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-frame">
+      <a class="brand-wordmark" href="{{ get_url(path='/') }}" aria-label="Inkspire Home">
+        Inkspire<span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link{% if current_path is defined and '/apps' in current_path %} active{% endif %}" href="{{ get_url(path='@/apps/_index.md') }}">Apps</a>
+        <a class="nav-link{% if current_path is defined and '/about' in current_path %} active{% endif %}" href="{{ get_url(path='@/about.md') }}">Values</a>
+        <a class="nav-link{% if current_path is defined and '/journal' in current_path %} active{% endif %}" href="{{ get_url(path='@/journal/_index.md') }}">Journal</a>
+        <a class="nav-link{% if current_path is defined and '/contact' in current_path %} active{% endif %}" href="{{ get_url(path='@/contact.md') }}">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="frame">
+      {% block content %}{% endblock content %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-frame">
+      <div class="footer-top">
+        <div class="footer-signature">Inkspire</div>
+        <div class="footer-links">
+          <a href="https://normaly.app" target="_blank" rel="noopener">normaly.app &nearr;</a>
+          <a href="{{ config.extra.github }}" target="_blank" rel="noopener">GitHub</a>
+          <a href="{{ get_url(path='atom.xml') }}">RSS</a>
+          <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>INDEPENDENT SOFTWARE STUDIO // NATIVE DATA TOOLS</span>
+        <span>&copy; 2026 INKSPIRE</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

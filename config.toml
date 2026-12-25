@@ -1,0 +1,18 @@
+base_url = "https://inkspire.dev"
+title = "Inkspire"
+description = "A developer-led software studio crafting fast, native applications for working with data."
+default_language = "en"
+compile_sass = true
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+[markdown]
+smart_punctuation = true
+
+[extra]
+tagline = "Modern native software for working with data."
+email = "hello@inkspire.dev"
+github = "https://github.com/inkspire"
+x_url = "https://x.com/inkspire"
+location = "Independent Studio"

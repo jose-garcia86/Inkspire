@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
+
+{% block content %}
+<section class="band band-first">
+  <div class="inner-header">
+    <div class="hero-kicker">03 // Studio Dispatches</div>
+    <h1>{{ section.title }}</h1>
+    {% if section.description %}
+    <p class="inner-lead">{{ section.description }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="band">
+  <div class="dispatch-list">
+    {% for post in section.pages %}
+    <a class="dispatch-row" href="{{ post.permalink }}">
+      <span class="dispatch-date">{{ post.date | date(format="%Y.%m.%d") }}</span>
+      <span class="dispatch-title">{{ post.title }}</span>
+      <span class="dispatch-tag">{% if post.extra.tag %}{{ post.extra.tag }}{% else %}Note{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock content %}
