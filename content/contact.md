@@ -1,16 +1,13 @@
 +++
 title = "Contact"
-description = "Reach out about Inkspire, Normaly, collaborations, or engineering."
+description = "We're a small studio and we read every message."
 template = "page.html"
 
 [extra]
-eyebrow = "Get in touch"
+eyebrow = "Say hello"
 +++
 
-We're a small, developer-led studio and we read every message.
+Whether you have feedback on Normaly, ideas about data governance and developer tools, or simply want to connect with the people behind Inkspire, we'd love to hear from you.
 
-- **Email:** [hello@inkspire.dev](mailto:hello@inkspire.dev)
-- **Normaly:** [normaly.app](https://normaly.app)
-- **GitHub:** [github.com/inkspire](https://github.com/inkspire)
-
-If you work with large, messy datasets and want to share your workflow—or if you're a developer interested in what we're building—we'd love to hear from you.
+- **Email:** [info@inkspire.dev](mailto:info@inkspire.dev)
+- **Normaly:** [Overview](/apps/normaly/) *(coming soon)*

@@ -1,6 +1,6 @@
 +++
 title = "Applications"
-description = "Focused, native software crafted by Inkspire for working with real-world data at speed."
+description = "Practical software built by Inkspire for engineers and professionals."
 template = "apps.html"
 page_template = "app-page.html"
 sort_by = "weight"

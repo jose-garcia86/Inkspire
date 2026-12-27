@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<div class="container">
+  <article class="legal-doc">
+    <h1>{{ page.title }}</h1>
+    {% if page.extra.updated %}
+    <p class="legal-updated"><strong>Last Updated:</strong> {{ page.extra.updated }}</p>
+    {% endif %}
+    {{ page.content | safe }}
+  </article>
+</div>
+{% endblock content %}

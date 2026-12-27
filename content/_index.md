@@ -1,4 +1,4 @@
 +++
 title = "Inkspire"
-description = "A developer-led software studio crafting fast, native applications for working with data."
+description = "An independent software studio crafting useful, human-centered tools for engineers and professionals."
 +++

@@ -6,49 +6,55 @@
   <title>{% block title %}{{ config.title }} — {{ config.extra.tagline }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
   <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}">
+  <link rel="preload" href="{{ get_url(path='fonts/DepartureMono-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-frame">
-      <a class="brand-wordmark" href="{{ get_url(path='/') }}" aria-label="Inkspire Home">
-        Inkspire<span class="brand-dot" aria-hidden="true"></span>
-      </a>
+  <canvas id="dither-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid-layer" aria-hidden="true"></div>
 
-      <nav class="site-nav" aria-label="Primary">
-        <a class="nav-link{% if current_path is defined and '/apps' in current_path %} active{% endif %}" href="{{ get_url(path='@/apps/_index.md') }}">Apps</a>
-        <a class="nav-link{% if current_path is defined and '/about' in current_path %} active{% endif %}" href="{{ get_url(path='@/about.md') }}">Values</a>
-        <a class="nav-link{% if current_path is defined and '/journal' in current_path %} active{% endif %}" href="{{ get_url(path='@/journal/_index.md') }}">Journal</a>
-        <a class="nav-link{% if current_path is defined and '/contact' in current_path %} active{% endif %}" href="{{ get_url(path='@/contact.md') }}">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <div class="site-chrome">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-wordmark" href="{{ get_url(path='/') }}" aria-label="Inkspire Home">
+          Inkspire<span class="brand-dot" aria-hidden="true"></span>
+        </a>
 
-  <main>
-    <div class="frame">
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link{% if current_path is defined and '/apps' in current_path %} active{% endif %}" href="{{ get_url(path='@/apps/_index.md') }}">Apps</a>
+          <a class="nav-link{% if current_path is defined and '/about' in current_path %} active{% endif %}" href="{{ get_url(path='@/about.md') }}">Values</a>
+          <a class="nav-link{% if current_path is defined and '/journal' in current_path %} active{% endif %}" href="{{ get_url(path='@/journal/_index.md') }}">Journal</a>
+          <a class="nav-link{% if current_path is defined and '/contact' in current_path %} active{% endif %}" href="{{ get_url(path='@/contact.md') }}">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
       {% block content %}{% endblock content %}
-    </div>
-  </main>
+    </main>
 
-  <footer class="site-footer">
-    <div class="footer-frame">
-      <div class="footer-top">
-        <div class="footer-signature">Inkspire</div>
-        <div class="footer-links">
-          <a href="https://normaly.app" target="_blank" rel="noopener">normaly.app &nearr;</a>
-          <a href="{{ config.extra.github }}" target="_blank" rel="noopener">GitHub</a>
-          <a href="{{ get_url(path='atom.xml') }}">RSS</a>
-          <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-signature">Inkspire</div>
+          <div class="footer-links">
+            <a href="{{ get_url(path='@/apps/normaly.md') }}">Normaly</a>
+            <a href="{{ get_url(path='@/terms.md') }}">Terms</a>
+            <a href="{{ get_url(path='atom.xml') }}">RSS</a>
+            <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>INDEPENDENT SOFTWARE STUDIO</span>
+          <span>&copy; 2026 INKSPIRE</span>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>INDEPENDENT SOFTWARE STUDIO // NATIVE DATA TOOLS</span>
-        <span>&copy; 2026 INKSPIRE</span>
-      </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
+
+  <script src="{{ get_url(path='js/dither.js') }}" defer></script>
 </body>
 </html>

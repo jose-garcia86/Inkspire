@@ -1,265 +1,279 @@
 {% extends "base.html" %}
 
 {% block content %}
-<!-- 00 // STUDIO HERO -->
-<section class="band band-first">
-  <div class="hero-split">
-    <div class="hero-main">
-      <div class="hero-kicker">
-        <span class="pulse-dot"></span>
-        <span>00 // Independent Software Studio</span>
+<!-- HERO -->
+<section class="section section-hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span>Independent software studio<span class="pixel-cursor" aria-hidden="true">█</span></span>
       </div>
       <h1>
-        Native software<br>
-        <span class="hero-fade">for people who live in data.</span>
+        Design, technology,<br>
+        <span class="hero-muted">and the human in charge.</span>
       </h1>
       <p class="hero-lead">
-        Inkspire is a developer-led studio building a family of fast, local-first desktop tools. We write systems-grade software so working with massive, messy datasets feels immediate&mdash;right on your own machine.
+        Inkspire is an independent studio building commercial software for engineers and professionals. We combine deep engineering with calm, effortless design so demanding work feels fast, clear, and fairly priced for everyone.
       </p>
-      <a class="quiet-link" href="{{ get_url(path='@/about.md') }}">
-        Read our principles
-        <span aria-hidden="true">&rarr;</span>
-      </a>
     </div>
-
-    <aside class="hero-dossier" aria-label="Studio specification">
-      <div class="dossier-row">
-        <span class="dossier-key">Studio</span>
-        <span class="dossier-val">Inkspire</span>
-      </div>
-      <div class="dossier-row">
-        <span class="dossier-key">Focus</span>
-        <span class="dossier-val">Modern Data Applications</span>
-      </div>
-      <div class="dossier-row">
-        <span class="dossier-key">Stack</span>
-        <span class="dossier-val">Rust &middot; GPUI Kit &middot; Polars</span>
-      </div>
-      <div class="dossier-row">
-        <span class="dossier-key">Approach</span>
-        <span class="dossier-val">Native &middot; Local-First &middot; Zero Cloud</span>
-      </div>
-    </aside>
   </div>
 </section>
 
-<!-- 01 // FLAGSHIP APPLICATION: NORMALY -->
-<section class="band">
-  <div class="band-header">
-    <span>01 // Flagship Application</span>
-    <a class="band-header-link" href="{{ get_url(path='@/apps/_index.md') }}">All apps &rarr;</a>
-  </div>
-
-  <div class="normaly-section">
-    <div class="normaly-copy">
-      <a href="{{ get_url(path='@/apps/normaly.md') }}" aria-label="Normaly" style="width: fit-content;">
-        <img class="normaly-logo logo-for-light" src="{{ get_url(path='images/normaly-logo-light.png') }}" alt="Normaly">
-        <img class="normaly-logo logo-for-dark" src="{{ get_url(path='images/normaly-logo-dark.png') }}" alt="Normaly">
-      </a>
-
-      <p class="normaly-summary">
-        A native desktop app written in Rust for opening, exploring, and cleaning very large CSV and Parquet datasets. Built with GPUI Kit and Polars underneath, millions of rows load and stay responsive in ways spreadsheets or web tools can&rsquo;t match.
-      </p>
-
-      <p class="normaly-promise">
-        Messy data at any size goes in, and clean data you can trust comes out&mdash;fast, on your own machine, with no scripting required.
-      </p>
-
-      <div class="spec-line">
-        <span>Rust</span>
-        <span>GPUI Kit</span>
-        <span>Polars</span>
-        <span>CSV &amp; Parquet</span>
-        <span>100% Local</span>
+<!-- APPLICATIONS: NORMALY -->
+<section class="section">
+  <div class="container">
+    <div class="section-top">
+      <div>
+        <div class="section-label">Applications</div>
+        <h2>What we build</h2>
       </div>
+      <a class="quiet-link" href="{{ get_url(path='@/apps/_index.md') }}">All apps &rarr;</a>
+    </div>
 
-      <div class="action-row" style="margin-top: 6px;">
-        <a class="btn btn-primary" href="https://normaly.app" target="_blank" rel="noopener">
-          <span>Visit normaly.app</span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/>
-          </svg>
+    <div class="normaly-grid">
+      <div class="normaly-copy">
+        <a href="{{ get_url(path='@/apps/normaly.md') }}" aria-label="Normaly" style="width: fit-content;">
+          <img class="normaly-logo logo-for-light" src="{{ get_url(path='images/normaly-logo-light.png') }}" alt="Normaly">
+          <img class="normaly-logo logo-for-dark" src="{{ get_url(path='images/normaly-logo-dark.png') }}" alt="Normaly">
         </a>
-        <a class="quiet-link" href="{{ get_url(path='@/apps/normaly.md') }}">Read overview &rarr;</a>
+
+        <p class="normaly-summary">
+          Normaly is a native desktop app for opening, exploring, and cleaning very large datasets like CSV and Parquet files. Millions of rows load quickly and stay responsive right on your own machine, with no scripting and no uploading sensitive files to the cloud.
+        </p>
+
+        <p class="normaly-promise">
+          Messy data at any size goes in, and clean data you can trust comes out.
+        </p>
+
+        <div class="action-row" style="margin-top: 6px;">
+          <span class="status-pill">
+            <span class="status-pill-dot" aria-hidden="true"></span>
+            <span>Coming soon</span>
+          </span>
+          <a class="quiet-link" href="{{ get_url(path='@/apps/normaly.md') }}">Read overview &rarr;</a>
+        </div>
       </div>
-    </div>
 
-    <!-- Elevated Native Window + Modern Skyline SVG Graphic -->
-    <div class="normaly-stage">
-      <div class="app-window" id="normaly-window" data-state="normal">
-        <div class="window-toolbar">
-          <div class="window-meta">
-            <span class="traffic-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="window-filename">transactions_4.8M.parquet</span>
+      <!-- Elevated Interactive Raw vs Normalized Window -->
+      <div class="normaly-stage">
+        <div class="app-window" id="normaly-window" data-state="normal">
+          <div class="window-toolbar">
+            <div class="window-meta">
+              <span class="traffic-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window-filename">transactions_4.8M.parquet</span>
+            </div>
+
+            <div class="segmented-control" role="group" aria-label="Dataset state preview">
+              <span class="segmented-thumb" aria-hidden="true"></span>
+              <button type="button" class="seg-btn" data-mode="raw">Raw</button>
+              <button type="button" class="seg-btn is-active" data-mode="normal">Normalized</button>
+            </div>
           </div>
 
-          <div class="segmented-control" role="group" aria-label="Dataset state preview">
-            <span class="segmented-thumb" aria-hidden="true"></span>
-            <button type="button" class="seg-btn" data-mode="raw">Raw</button>
-            <button type="button" class="seg-btn is-active" data-mode="normal">Normalized</button>
+          <div class="chart-surface">
+            <div class="chart-head">
+              <span class="chart-title">
+                <span class="chart-dot" aria-hidden="true"></span>
+                <span id="chart-heading">Normalized distribution</span>
+              </span>
+              <span class="chart-metric" id="chart-metric">4.8M rows &middot; 42 ms</span>
+            </div>
+
+            <svg class="skyline-svg" viewBox="0 0 420 124" preserveAspectRatio="none" role="img" aria-label="Interactive Raw versus Normalized data distribution chart">
+              <defs>
+                <linearGradient id="normalyBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#8b5cf6"/>
+                  <stop offset="50%" stop-color="#d946ef"/>
+                  <stop offset="100%" stop-color="#fb7185"/>
+                </linearGradient>
+                <linearGradient id="rawBarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fb7185" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#71717a" stop-opacity="0.22"/>
+                </linearGradient>
+                <linearGradient id="normalyAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#c084fc" stop-opacity="0.26"/>
+                  <stop offset="100%" stop-color="#fb7185" stop-opacity="0.0"/>
+                </linearGradient>
+                <linearGradient id="rawAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fb7185" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#fb7185" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+
+              <line class="grid-ref" x1="0" y1="24" x2="420" y2="24"/>
+              <line class="grid-ref" x1="0" y1="62" x2="420" y2="62"/>
+              <line class="grid-ref" x1="0" y1="100" x2="420" y2="100"/>
+
+              <path class="area-path area-normal" fill="url(#normalyAreaGrad)"
+                d="M 10 112 C 65 110, 115 92, 155 56 C 180 32, 198 14, 210 14 C 222 14, 240 32, 265 56 C 305 92, 355 110, 410 112 L 410 120 L 10 120 Z"/>
+              <path class="area-path area-raw" fill="url(#rawAreaGrad)"
+                d="M 10 42 L 48 96 L 86 52 L 124 106 L 162 24 L 200 84 L 238 102 L 276 34 L 314 90 L 352 28 L 390 74 L 410 58 L 410 120 L 10 120 Z"/>
+
+              <g id="svg-bars" fill="url(#normalyBarGrad)">
+                <rect class="svg-bar" x="14"  width="14" rx="4" data-raw-y="36" data-raw-h="84" data-clean-y="108" data-clean-h="12" y="108" height="12" opacity="0.45"/>
+                <rect class="svg-bar" x="41"  width="14" rx="4" data-raw-y="94" data-raw-h="26" data-clean-y="102" data-clean-h="18" y="102" height="18" opacity="0.55"/>
+                <rect class="svg-bar" x="68"  width="14" rx="4" data-raw-y="54" data-raw-h="66" data-clean-y="92"  data-clean-h="28" y="92"  height="28" opacity="0.65"/>
+                <rect class="svg-bar" x="95"  width="14" rx="4" data-raw-y="104" data-raw-h="16" data-clean-y="78" data-clean-h="42" y="78"  height="42" opacity="0.72"/>
+                <rect class="svg-bar" x="122" width="14" rx="4" data-raw-y="22" data-raw-h="98" data-clean-y="60"  data-clean-h="60" y="60"  height="60" opacity="0.82"/>
+                <rect class="svg-bar" x="149" width="14" rx="4" data-raw-y="78" data-raw-h="42" data-clean-y="40"  data-clean-h="80" y="40"  height="80" opacity="0.90"/>
+                <rect class="svg-bar" x="176" width="14" rx="4" data-raw-y="98" data-raw-h="22" data-clean-y="24"  data-clean-h="96" y="24"  height="96" opacity="0.96"/>
+                <rect class="svg-bar" x="203" width="14" rx="4" data-raw-y="88" data-raw-h="32" data-clean-y="16"  data-clean-h="104" y="16" height="104" opacity="1"/>
+                <rect class="svg-bar" x="230" width="14" rx="4" data-raw-y="32" data-raw-h="88" data-clean-y="24"  data-clean-h="96" y="24"  height="96" opacity="0.96"/>
+                <rect class="svg-bar" x="257" width="14" rx="4" data-raw-y="86" data-raw-h="34" data-clean-y="40"  data-clean-h="80" y="40"  height="80" opacity="0.90"/>
+                <rect class="svg-bar" x="284" width="14" rx="4" data-raw-y="28" data-raw-h="92" data-clean-y="60"  data-clean-h="60" y="60"  height="60" opacity="0.82"/>
+                <rect class="svg-bar" x="311" width="14" rx="4" data-raw-y="96" data-raw-h="24" data-clean-y="78"  data-clean-h="42" y="78"  height="42" opacity="0.72"/>
+                <rect class="svg-bar" x="338" width="14" rx="4" data-raw-y="46" data-raw-h="74" data-clean-y="92"  data-clean-h="28" y="92"  height="28" opacity="0.65"/>
+                <rect class="svg-bar" x="365" width="14" rx="4" data-raw-y="74" data-raw-h="46" data-clean-y="102" data-clean-h="18" y="102" height="18" opacity="0.55"/>
+                <rect class="svg-bar" x="392" width="14" rx="4" data-raw-y="52" data-raw-h="68" data-clean-y="108" data-clean-h="12" y="108" height="12" opacity="0.45"/>
+              </g>
+
+              <path class="curve-path curve-normal" fill="none" stroke="url(#normalyBarGrad)" stroke-width="2" stroke-linecap="round"
+                d="M 10 112 C 65 110, 115 92, 155 56 C 180 32, 198 14, 210 14 C 222 14, 240 32, 265 56 C 305 92, 355 110, 410 112"/>
+              <path class="curve-path curve-raw" fill="none" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"
+                d="M 10 42 L 48 96 L 86 52 L 124 106 L 162 24 L 200 84 L 238 102 L 276 34 L 314 90 L 352 28 L 390 74 L 410 58"/>
+            </svg>
           </div>
-        </div>
 
-        <div class="chart-surface">
-          <div class="chart-head">
-            <span class="chart-title">
-              <span class="chart-dot" aria-hidden="true"></span>
-              <span id="chart-heading">Normalized distribution</span>
-            </span>
-            <span class="chart-metric" id="chart-metric">4.8M rows &middot; 42 ms</span>
+          <div class="grid-surface">
+            <table class="mini-table" aria-label="Sample dataset rows">
+              <thead>
+                <tr>
+                  <th class="col-idx">#</th>
+                  <th>timestamp</th>
+                  <th>amount</th>
+                  <th>region</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-idx">1</td>
+                  <td data-raw="2026/12/4 9:2" data-clean="2026-12-04 09:02">2026-12-04 09:02</td>
+                  <td data-raw="&quot;1,240.50&quot;" data-clean="1240.50">1240.50</td>
+                  <td data-raw="eu-west " data-clean="EU-WEST">EU-WEST</td>
+                </tr>
+                <tr>
+                  <td class="col-idx">2</td>
+                  <td data-raw="12-04-2026" data-clean="2026-12-04 00:00">2026-12-04 00:00</td>
+                  <td data-raw="NaN" data-clean="0.00">0.00</td>
+                  <td data-raw="US_east" data-clean="US-EAST">US-EAST</td>
+                </tr>
+                <tr>
+                  <td class="col-idx">3</td>
+                  <td data-raw="2026-12-04" data-clean="2026-12-04 00:00">2026-12-04 00:00</td>
+                  <td data-raw="$890" data-clean="890.00">890.00</td>
+                  <td data-raw="null" data-clean="UNKNOWN">UNKNOWN</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <svg class="skyline-svg" viewBox="0 0 420 124" preserveAspectRatio="none" role="img" aria-label="Interactive Raw versus Normalized data distribution chart">
-            <defs>
-              <linearGradient id="normalyBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#8b5cf6"/>
-                <stop offset="50%" stop-color="#d946ef"/>
-                <stop offset="100%" stop-color="#fb7185"/>
-              </linearGradient>
-              <linearGradient id="rawBarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.72"/>
-                <stop offset="100%" stop-color="#71717a" stop-opacity="0.22"/>
-              </linearGradient>
-              <linearGradient id="normalyAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#c084fc" stop-opacity="0.26"/>
-                <stop offset="100%" stop-color="#fb7185" stop-opacity="0.0"/>
-              </linearGradient>
-              <linearGradient id="rawAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.16"/>
-                <stop offset="100%" stop-color="#fb7185" stop-opacity="0.0"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Subtle horizontal reference grid -->
-            <line class="grid-ref" x1="0" y1="24" x2="420" y2="24"/>
-            <line class="grid-ref" x1="0" y1="62" x2="420" y2="62"/>
-            <line class="grid-ref" x1="0" y1="100" x2="420" y2="100"/>
-
-            <!-- Soft luminous area fills -->
-            <path class="area-path area-normal" fill="url(#normalyAreaGrad)"
-              d="M 10 112 C 65 110, 115 92, 155 56 C 180 32, 198 14, 210 14 C 222 14, 240 32, 265 56 C 305 92, 355 110, 410 112 L 410 120 L 10 120 Z"/>
-            <path class="area-path area-raw" fill="url(#rawAreaGrad)"
-              d="M 10 42 L 48 96 L 86 52 L 124 106 L 162 24 L 200 84 L 238 102 L 276 34 L 314 90 L 352 28 L 390 74 L 410 58 L 410 120 L 10 120 Z"/>
-
-            <!-- 15 Rounded Capsule Skyline Bars -->
-            <g id="svg-bars" fill="url(#normalyBarGrad)">
-              <rect class="svg-bar" x="14"  width="14" rx="4" data-raw-y="36" data-raw-h="84" data-clean-y="108" data-clean-h="12" y="108" height="12" opacity="0.45"/>
-              <rect class="svg-bar" x="41"  width="14" rx="4" data-raw-y="94" data-raw-h="26" data-clean-y="102" data-clean-h="18" y="102" height="18" opacity="0.55"/>
-              <rect class="svg-bar" x="68"  width="14" rx="4" data-raw-y="54" data-raw-h="66" data-clean-y="92"  data-clean-h="28" y="92"  height="28" opacity="0.65"/>
-              <rect class="svg-bar" x="95"  width="14" rx="4" data-raw-y="104" data-raw-h="16" data-clean-y="78" data-clean-h="42" y="78"  height="42" opacity="0.72"/>
-              <rect class="svg-bar" x="122" width="14" rx="4" data-raw-y="22" data-raw-h="98" data-clean-y="60"  data-clean-h="60" y="60"  height="60" opacity="0.82"/>
-              <rect class="svg-bar" x="149" width="14" rx="4" data-raw-y="78" data-raw-h="42" data-clean-y="40"  data-clean-h="80" y="40"  height="80" opacity="0.90"/>
-              <rect class="svg-bar" x="176" width="14" rx="4" data-raw-y="98" data-raw-h="22" data-clean-y="24"  data-clean-h="96" y="24"  height="96" opacity="0.96"/>
-              <rect class="svg-bar" x="203" width="14" rx="4" data-raw-y="88" data-raw-h="32" data-clean-y="16"  data-clean-h="104" y="16" height="104" opacity="1"/>
-              <rect class="svg-bar" x="230" width="14" rx="4" data-raw-y="32" data-raw-h="88" data-clean-y="24"  data-clean-h="96" y="24"  height="96" opacity="0.96"/>
-              <rect class="svg-bar" x="257" width="14" rx="4" data-raw-y="86" data-raw-h="34" data-clean-y="40"  data-clean-h="80" y="40"  height="80" opacity="0.90"/>
-              <rect class="svg-bar" x="284" width="14" rx="4" data-raw-y="28" data-raw-h="92" data-clean-y="60"  data-clean-h="60" y="60"  height="60" opacity="0.82"/>
-              <rect class="svg-bar" x="311" width="14" rx="4" data-raw-y="96" data-raw-h="24" data-clean-y="78"  data-clean-h="42" y="78"  height="42" opacity="0.72"/>
-              <rect class="svg-bar" x="338" width="14" rx="4" data-raw-y="46" data-raw-h="74" data-clean-y="92"  data-clean-h="28" y="92"  height="28" opacity="0.65"/>
-              <rect class="svg-bar" x="365" width="14" rx="4" data-raw-y="74" data-raw-h="46" data-clean-y="102" data-clean-h="18" y="102" height="18" opacity="0.55"/>
-              <rect class="svg-bar" x="392" width="14" rx="4" data-raw-y="52" data-raw-h="68" data-clean-y="108" data-clean-h="12" y="108" height="12" opacity="0.45"/>
-            </g>
-
-            <!-- Crisp Gaussian & Raw Vector Curves -->
-            <path class="curve-path curve-normal" fill="none" stroke="url(#normalyBarGrad)" stroke-width="2" stroke-linecap="round"
-              d="M 10 112 C 65 110, 115 92, 155 56 C 180 32, 198 14, 210 14 C 222 14, 240 32, 265 56 C 305 92, 355 110, 410 112"/>
-            <path class="curve-path curve-raw" fill="none" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"
-              d="M 10 42 L 48 96 L 86 52 L 124 106 L 162 24 L 200 84 L 238 102 L 276 34 L 314 90 L 352 28 L 390 74 L 410 58"/>
-          </svg>
-        </div>
-
-        <div class="grid-surface">
-          <table class="mini-table" aria-label="Sample dataset rows">
-            <thead>
-              <tr>
-                <th class="col-idx">#</th>
-                <th>timestamp</th>
-                <th>amount</th>
-                <th>region</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="col-idx">1</td>
-                <td data-raw="2026/12/4 9:2" data-clean="2026-12-04 09:02">2026-12-04 09:02</td>
-                <td data-raw="&quot;1,240.50&quot;" data-clean="1240.50">1240.50</td>
-                <td data-raw="eu-west " data-clean="EU-WEST">EU-WEST</td>
-              </tr>
-              <tr>
-                <td class="col-idx">2</td>
-                <td data-raw="12-04-2026" data-clean="2026-12-04 00:00">2026-12-04 00:00</td>
-                <td data-raw="NaN" data-clean="0.00">0.00</td>
-                <td data-raw="US_east" data-clean="US-EAST">US-EAST</td>
-              </tr>
-              <tr>
-                <td class="col-idx">3</td>
-                <td data-raw="2026-12-04" data-clean="2026-12-04 00:00">2026-12-04 00:00</td>
-                <td data-raw="$890" data-clean="890.00">890.00</td>
-                <td data-raw="null" data-clean="UNKNOWN">UNKNOWN</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="window-footer">
-          <span class="window-status" id="window-status">Schema verified &middot; 0 anomalies</span>
-          <span>Local &middot; Polars</span>
+          <div class="window-footer">
+            <span class="window-status" id="window-status">Schema verified &middot; 0 anomalies</span>
+            <span>On your machine</span>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 02 // STUDIO PRINCIPLES -->
-<section class="band">
-  <div class="band-header">
-    <span>02 // Studio Principles</span>
-    <a class="band-header-link" href="{{ get_url(path='@/about.md') }}">Full manifesto &rarr;</a>
-  </div>
+<!-- OUR VALUES (EARENDIL-INSPIRED INTERACTIVE DISCLOSURES) -->
+<section class="section">
+  <div class="container">
+    <div class="section-top">
+      <div>
+        <div class="section-label">Values</div>
+        <h2>What we stand for</h2>
+      </div>
+      <a class="quiet-link" href="{{ get_url(path='@/about.md') }}">Operating principles &rarr;</a>
+    </div>
 
-  <div class="ledger">
-    <div class="ledger-row">
-      <span class="ledger-num">01</span>
-      <h3>Native performance first</h3>
-      <p>Opening millions of rows shouldn&rsquo;t stall your laptop or choke a browser tab. We build directly for native hardware using Rust, GPU-accelerated interfaces, and columnar engines.</p>
-    </div>
-    <div class="ledger-row">
-      <span class="ledger-num">02</span>
-      <h3>Local by default</h3>
-      <p>Your datasets stay on your machine. You shouldn&rsquo;t have to upload sensitive CSV or Parquet files to a third-party cloud just to inspect, profile, and clean them.</p>
-    </div>
-    <div class="ledger-row">
-      <span class="ledger-num">03</span>
-      <h3>Direct manipulation, zero boilerplate</h3>
-      <p>Everyday data hygiene shouldn&rsquo;t require spinning up a notebook or writing throwaway scripts. Great tools make complex cleaning operations visual, fast, and trustworthy.</p>
-    </div>
-    <div class="ledger-row">
-      <span class="ledger-num">04</span>
-      <h3>Built by developers, for the craft</h3>
-      <p>Inkspire is an independent studio&mdash;the matrix behind a focused lineup of sharp applications. We ship fewer, better tools with clear architecture and zero bloat.</p>
+    <div class="values-sheet values-sheet--inline">
+      <details class="disclosure" open>
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Humans Hold the Wheel</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>Software should expand human agency, never dull it.</li>
+          <li>AI is an extraordinary lever, and we use it without hesitation. But a lever still needs a hand on it. The person stays in command of the intent, the judgment, and the outcome.</li>
+          <li>We build tools that make sharp people sharper, never passive spectators waiting on a black box.</li>
+        </ul>
+      </details>
+
+      <details class="disclosure">
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Design Is Respect</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>Complexity is easy to ship. Simplicity takes taste, discipline, and relentless editing.</li>
+          <li>Good software respects your attention. It opens immediately, stays calm under pressure, and makes hard work obvious without hiding its power.</li>
+          <li>Beauty is not decoration. When a tool feels right in your hands, you think more clearly.</li>
+        </ul>
+      </details>
+
+      <details class="disclosure">
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Commercial Craft, Fair Access</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>We build proprietary software with pride, and we refuse to lock great tools behind enterprise sales calls or opaque contracts.</li>
+          <li>Pricing should be simple, transparent, and affordable so an independent engineer and a global team work with the exact same caliber of tool.</li>
+          <li>Honest revenue lets us answer only to the people who use our software and stay here for the long run.</li>
+        </ul>
+      </details>
+
+      <details class="disclosure">
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Technology Serves the Outcome</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>Speed changes how humans think. We obsess over native performance and engineering rigor because milliseconds matter.</li>
+          <li>We do not worship a single language or stack. We choose whatever technology delivers the cleanest, fastest, most dependable experience.</li>
+        </ul>
+      </details>
+
+      <details class="disclosure">
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Knowledge Builds Everything</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>Society stands on reliable, shared knowledge. Messy data and opaque tools quietly break every decision made on top of them.</li>
+          <li>We care about data governance that lives inside the work itself, turning raw noise into clarity people can verify and stand behind.</li>
+        </ul>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- 03 // STUDIO DISPATCHES -->
+<!-- JOURNAL -->
 {% set journal = get_section(path="journal/_index.md") %}
 {% if journal.pages | length > 0 %}
-<section class="band">
-  <div class="band-header">
-    <span>03 // Studio Dispatches</span>
-    <a class="band-header-link" href="{{ get_url(path='@/journal/_index.md') }}">All dispatches &rarr;</a>
-  </div>
+<section class="section">
+  <div class="container">
+    <div class="section-top">
+      <div>
+        <div class="section-label">Journal</div>
+        <h2>Notes from the studio</h2>
+      </div>
+      <a class="quiet-link" href="{{ get_url(path='@/journal/_index.md') }}">All notes &rarr;</a>
+    </div>
 
-  <div class="dispatch-list">
-    {% for post in journal.pages %}
-    {% if loop.index <= 3 %}
-    <a class="dispatch-row" href="{{ post.permalink }}">
-      <span class="dispatch-date">{{ post.date | date(format="%Y.%m.%d") }}</span>
-      <span class="dispatch-title">{{ post.title }}</span>
-      <span class="dispatch-tag">{% if post.extra.tag %}{{ post.extra.tag }}{% else %}Note{% endif %}</span>
-    </a>
-    {% endif %}
-    {% endfor %}
+    <div class="writing-list">
+      {% for post in journal.pages %}
+      {% if loop.index <= 3 %}
+      <a class="writing-row" href="{{ post.permalink }}">
+        <span class="writing-date">{{ post.date | date(format="%Y-%m-%d") }}</span>
+        <span class="writing-title">{{ post.title }}</span>
+        <span class="writing-tag">{% if post.extra.tag %}{{ post.extra.tag }}{% else %}Note{% endif %}</span>
+      </a>
+      {% endif %}
+      {% endfor %}
+    </div>
   </div>
 </section>
 {% endif %}

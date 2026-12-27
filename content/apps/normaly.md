@@ -5,8 +5,8 @@ weight = 1
 
 [extra]
 domain = "normaly.app"
-url = "https://normaly.app"
-status = "Active Development"
+# url = "https://normaly.app"
+status = "Coming soon"
 platform = "Native Desktop"
 stack = ["Rust", "GPUI Kit", "Polars", "CSV & Parquet", "Local-First"]
 +++

@@ -1,22 +1,18 @@
 +++
-title = "Why we started Inkspire—and why our first app is Normaly"
+title = "Why we started Inkspire"
 date = 2026-12-04
-description = "Introducing Inkspire, a developer-led studio focused on native, local-first data applications."
+description = "A short note on Inkspire and what we care about building."
 
 [extra]
-tag = "Announcement"
+tag = "Studio"
 +++
 
-Most software for working with data forces an uncomfortable trade-off: either you use a familiar visual tool that slows to a crawl past a few hundred thousand rows, or you drop into code just to inspect and clean a messy file.
+We started Inkspire because we wanted to build practical, honest software for engineers and professionals.
 
-We started **Inkspire** to build a better set of defaults.
+Too much of the software people use every day feels bloated, overpriced, or built for a sales pitch instead of the person actually doing the work. We want to build focused tools with clear, affordable pricing, where humans stay in charge and AI is treated for what it is: a powerful tool, not a replacement for human judgment.
 
-Inkspire is a small studio of developers dedicated to crafting modern, native applications for working with data—software that takes full advantage of your machine, stays responsive at scale, and feels genuinely pleasant to use.
+## Normaly
 
-## Starting with Normaly
+Our first app is **[Normaly](/apps/normaly/)**, a native desktop tool for opening, exploring, and cleaning large CSV and Parquet files on your own machine.
 
-Our first application is **[Normaly](https://normaly.app)**—a native desktop app written in Rust, built with **GPUI Kit** for the interface and **Polars** as the data engine underneath.
-
-Normaly is built for a simple, everyday reality: messy CSV and Parquet files at any size go in, and clean data you can trust comes out. Everything runs locally on your machine, stays smooth with millions of rows, and requires zero scripting or cloud uploads.
-
-This is just the beginning. We'll share engineering notes, design decisions, and product milestones right here as Inkspire grows.
+If you want to say hello or share what you are working on, write to us at [info@inkspire.dev](mailto:info@inkspire.dev).

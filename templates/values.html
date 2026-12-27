@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<div class="container">
+  <header class="page-hero">
+    <div class="section-label">{{ page.extra.eyebrow | default(value="Independent software studio") }}</div>
+    <h1>Values &amp; Operating Principles</h1>
+    <p class="page-lead">
+      Design, technology, and the human at the center. The standards we hold ourselves to as engineers, builders, and an independent commercial studio.
+    </p>
+  </header>
+
+  <section class="values-sheet">
+    <div class="values-group">
+      <h2 class="values-group-heading"><em>Our Values</em></h2>
+
+      <details class="disclosure" open>
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Humans Hold the Wheel</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>Software should expand human agency, never dull it.</li>
+          <li>AI is an extraordinary lever, and we use it without hesitation. But a lever still needs a hand on it. The person stays in command of the intent, the judgment, and the outcome.</li>
+          <li>We build tools that make sharp people sharper, never passive spectators waiting on a black box.</li>
+        </ul>
+      </details>
+
+      <details class="disclosure">
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Design Is Respect</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>Complexity is easy to ship. Simplicity takes taste, discipline, and relentless editing.</li>
+          <li>Good software respects your attention. It opens immediately, stays calm under pressure, and makes hard work obvious without hiding its power.</li>
+          <li>Beauty is not decoration. When a tool feels right in your hands, you think more clearly.</li>
+        </ul>
+      </details>
+
+      <details class="disclosure">
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Commercial Craft, Fair Access</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>We build proprietary software with pride, and we refuse to lock great tools behind enterprise sales calls or opaque contracts.</li>
+          <li>Pricing should be simple, transparent, and affordable so an independent engineer and a global team work with the exact same caliber of tool.</li>
+          <li>Honest revenue lets us answer only to the people who use our software and stay here for the long run.</li>
+        </ul>
+      </details>
+
+      <details class="disclosure">
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Knowledge Builds Everything</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>Society stands on reliable, shared knowledge. Messy data and opaque tools quietly break every decision made on top of them.</li>
+          <li>We care about data governance that lives inside the work itself, turning raw noise into clarity people can verify and stand behind.</li>
+          <li>We stay hungry to learn, honest about what we do not know, and generous with what we discover.</li>
+        </ul>
+      </details>
+
+      <details class="disclosure">
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Small Team, High Conviction</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>A small group of engineers with shared taste will outbuild a crowd hiding behind process.</li>
+          <li>Every person here thinks like a founder, owns the outcome, and signs their name to what ships.</li>
+          <li>Quiet humility as individuals; unmistakable ambition in what we build together.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="values-group">
+      <h2 class="values-group-heading"><em>Operating Principles</em></h2>
+
+      <details class="disclosure" open>
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Technology Serves the Outcome</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>Speed changes how humans think. We obsess over native performance, clean memory behavior, and engineering rigor because milliseconds matter.</li>
+          <li>We do not worship a single language or stack. We choose whatever technology makes the product fastest, cleanest, and most dependable on the machine in front of you.</li>
+          <li>Performance is not a benchmark trophy; it is the difference between a tool you tolerate and a tool you love.</li>
+        </ul>
+      </details>
+
+      <details class="disclosure">
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Effortless Power</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>Serious tools should feel obvious in the first five minutes and still reward mastery five years later.</li>
+          <li>Ease of use is a deep engineering problem, never a compromise on capability.</li>
+          <li>If an engineer has to write ten lines of throwaway glue code every morning, the tool failed.</li>
+        </ul>
+      </details>
+
+      <details class="disclosure">
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Governance Without the Theater</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>Traditional data governance fails because it lives in slide decks far away from the files people actually open.</li>
+          <li>Put inspection, validation, and cleanliness right inside the tools people already reach for, and trustworthy data becomes the default.</li>
+        </ul>
+      </details>
+
+      <details class="disclosure">
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Ambitious Horizon, Credible Steps</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>Inkspire is built to compound: a studio creating a coherent family of enduring tools, not chasing one-off hype cycles.</li>
+          <li>Grand visions only count when backed by real software you can install today. We ship concrete milestones and build from strength to strength.</li>
+        </ul>
+      </details>
+
+      <details class="disclosure">
+        <summary class="disclosure-summary">
+          <span class="disclosure-title"><em>Focused Excellence</em><span class="disclosure-star" aria-hidden="true">✶</span></span>
+          <span class="disclosure-indicator" aria-hidden="true"></span>
+        </summary>
+        <ul class="value-bullets">
+          <li>We concentrate fiercely on what is within our control and refuse to let noise pull us off course.</li>
+          <li>Nothing leaves our hands until we are proud to use it ourselves every single day.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="values-closing">
+      <p>Building something ambitious or want to talk craft? Reach us directly at <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>.</p>
+    </div>
+  </section>
+</div>
+{% endblock content %}

@@ -4,12 +4,12 @@
 {% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
 
 {% block content %}
-<section class="band band-first">
-  <div class="band-header">
-    <a class="band-header-link" href="{{ get_url(path='@/apps/_index.md') }}">&larr; All Applications</a>
-    <span>{{ page.extra.status | default(value="Active") }}</span>
-  </div>
-  <div class="inner-header">
+<div class="container">
+  <header class="page-hero">
+    <div style="margin-bottom: 24px;">
+      <a class="quiet-link" href="{{ get_url(path='@/apps/_index.md') }}">&larr; All apps</a>
+    </div>
+
     {% if page.slug == "normaly" %}
     <div style="margin-bottom:20px;">
       <img class="normaly-logo logo-for-light" style="height:44px;" src="{{ get_url(path='images/normaly-logo-light.png') }}" alt="Normaly">
@@ -20,27 +20,30 @@
     {% endif %}
 
     {% if page.description %}
-    <p class="inner-lead">{{ page.description }}</p>
+    <p class="page-lead">{{ page.description }}</p>
     {% endif %}
 
-    {% if page.extra.url %}
     <div class="action-row" style="margin-top:28px;">
+      {% if page.extra.url %}
       <a class="btn btn-primary" href="{{ page.extra.url }}" target="_blank" rel="noopener">
         <span>Visit {{ page.extra.domain | default(value=page.title) }}</span>
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/>
+        <svg viewBox="0 0 11 11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M4 1h6v6h-1.5V3.5L2.5 9.5 1.5 8.5 7.5 2.5H4z"/>
         </svg>
       </a>
+      {% else %}
+      <span class="status-pill">
+        <span class="status-pill-dot" aria-hidden="true"></span>
+        <span>{{ page.extra.status | default(value="Coming soon") }}</span>
+      </span>
+      {% endif %}
     </div>
-    {% endif %}
-  </div>
-</section>
+  </header>
 
-<section class="band">
-  <div class="prose-wrap">
+  <div class="prose-section">
     <article class="prose">
       {{ page.content | safe }}
     </article>
   </div>
-</section>
+</div>
 {% endblock content %}
