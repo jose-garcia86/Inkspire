@@ -12,8 +12,8 @@
 
     {% if page.slug == "normaly" %}
     <div style="margin-bottom:20px;">
-      <img class="normaly-logo logo-for-light" style="height:44px;" src="{{ get_url(path='images/normaly-logo-light.png') }}" alt="Normaly">
-      <img class="normaly-logo logo-for-dark" style="height:44px;" src="{{ get_url(path='images/normaly-logo-dark.png') }}" alt="Normaly">
+      <img class="normaly-logo normaly-logo--lg logo-for-light" src="{{ get_url(path='images/normaly-logo-light.png') }}" alt="Normaly">
+      <img class="normaly-logo normaly-logo--lg logo-for-dark" src="{{ get_url(path='images/normaly-logo-dark.png') }}" alt="Normaly">
     </div>
     {% else %}
     <h1>{{ page.title }}</h1>

@@ -30,9 +30,10 @@
     [37, 27, 37]     // #251b25 muted dusk plum
   ];
 
-  var PIXEL_SCALE = 4;
   var w = 0;
   var h = 0;
+  var lastVw = 0;
+  var lastVh = 0;
   var imgData = null;
   var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,12 +42,18 @@
   function resize() {
     var vw = window.innerWidth;
     var vh = window.innerHeight;
-    w = Math.max(64, Math.ceil(vw / PIXEL_SCALE));
-    h = Math.max(64, Math.ceil(vh / PIXEL_SCALE));
+    // Ignore minor height jitter from mobile browser address bars showing/hiding
+    if (vw === lastVw && Math.abs(vh - lastVh) < 120) return;
+    lastVw = vw;
+    lastVh = vh;
+
+    var scale = vw <= 640 ? 5 : 4;
+    w = Math.max(64, Math.ceil(vw / scale));
+    h = Math.max(64, Math.ceil(vh / scale));
     canvas.width = w;
     canvas.height = h;
     imgData = ctx.createImageData(w, h);
-    render(0);
+    render(performance.now());
   }
 
   function render(t) {
